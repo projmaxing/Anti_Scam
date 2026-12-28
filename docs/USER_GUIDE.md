@@ -149,7 +149,8 @@ The Datasets page also has a per-dataset review CSV.
 ## Step 7 — Stop and reset
 
 - Stop: press `Ctrl+C` in the terminal. PostgreSQL stops too.
-- Start again: run `run_local.py`. Your data is kept in `backend/.pgdata`.
+- Start again: run `run_local.py`. Your data is kept in `backend/.pgdata`. If an earlier run was
+  force-killed, the script reuses the PostgreSQL server that is still running.
 - Reset the demo: stop the app, delete `backend/.pgdata` and `backend/storage`, then start
   again. On the next start the sample dataset is seeded from `sample_data/`.
 
@@ -166,6 +167,7 @@ The Datasets page also has a per-dataset review CSV.
 | Listing shows "No product image available" | The CSV name and the uploaded file name do not match, or the image was not uploaded. |
 | The page is blank | Run `npm run build` in `frontend/`, then reload. |
 | Analysis takes long | The image model runs on the CPU, about one second per image. |
+| `PostgreSQL did not start` | A force-killed run left `postgres.exe` holding the data directory. End it in Task Manager, or delete `backend/.pgdata` to reset. |
 
 ---
 

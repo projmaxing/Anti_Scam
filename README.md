@@ -16,10 +16,20 @@ hard-coded per listing.
 
 ---
 
-## 1. Quick start (zero setup)
+## 1. Quick start
 
-Requirements: Python 3.11+ on Windows, macOS, or Linux. Node 20+ is needed only to rebuild
-the frontend.
+Requirements: Python 3.11+ and Node 20+ (tested with Python 3.14 and Node 22). You need no
+database install; `run_local.py` starts its own PostgreSQL.
+
+The built frontend is not stored in git, so build it once before the first start:
+
+```bash
+cd TrustLens/frontend
+npm install
+npm run build          # creates frontend/dist
+```
+
+Then start the backend:
 
 ```bash
 cd TrustLens/backend
@@ -60,14 +70,11 @@ export DATABASE_URL="postgresql+psycopg://trustlens:trustlens@localhost:5432/tru
 
 ### Rebuild the frontend
 
-```bash
-cd TrustLens/frontend
-npm install
-npm run build      # tsc -b && vite build -> dist/
-```
+Use the same commands as above. Restart the backend after a build so it mounts the new assets.
 
 For UI work you can run the Vite dev server on port 5173; CORS for that origin is already
-allowed.
+allowed. If `frontend/dist` is missing, the API root returns a short JSON message with the
+build command instead of the app.
 
 ---
 

@@ -10,6 +10,7 @@ backend/storage/
 # Node
 node_modules/
 frontend/dist/
+*.tsbuildinfo
 
 # Misc
 .DS_Store
