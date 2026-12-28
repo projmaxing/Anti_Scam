@@ -1,0 +1,225 @@
+{
+  "model_name": "TF-IDF + Logistic Regression review deception classifier",
+  "version": "1.0.0",
+  "trained_at": "2026-12-27T19:11:38.308479+00:00",
+  "dataset": {
+    "name": "DIFrauD product_reviews (Amazon product reviews)",
+    "license": "MIT",
+    "source": "https://huggingface.co/datasets/difraud/difraud",
+    "train_samples": 16776,
+    "validation_samples": 2097,
+    "test_samples": 2098,
+    "label_map": {
+      "0": "truthful",
+      "1": "deceptive"
+    }
+  },
+  "features": {
+    "word_tfidf": "TF-IDF, 1-2 word grams, sublinear TF, 45k max features",
+    "char_tfidf": "TF-IDF, 3-5 character grams inside word boundaries, 45k max features",
+    "word_vocabulary": 45000,
+    "char_vocabulary": 45000
+  },
+  "hyperparameters": {
+    "C": 0.5,
+    "class_weight": "balanced",
+    "solver": "liblinear",
+    "max_iter": 2000,
+    "seed": 42
+  },
+  "threshold": 0.47,
+  "threshold_rule": "F1-optimal threshold on validation with precision >= 0.65 (fallback: highest F1)",
+  "validation": {
+    "accuracy": 0.6719,
+    "precision": 0.6596,
+    "recall": 0.7112,
+    "f1": 0.6844,
+    "roc_auc": 0.7312,
+    "pr_auc": 0.7393,
+    "threshold": 0.47,
+    "confusion_matrix": {
+      "true_negative": 663,
+      "false_positive": 385,
+      "false_negative": 303,
+      "true_positive": 746
+    },
+    "calibration_error": 0.0289,
+    "samples": 2097
+  },
+  "test": {
+    "accuracy": 0.6621,
+    "precision": 0.6508,
+    "recall": 0.701,
+    "f1": 0.6749,
+    "roc_auc": 0.7278,
+    "pr_auc": 0.7255,
+    "threshold": 0.47,
+    "confusion_matrix": {
+      "true_negative": 653,
+      "false_positive": 395,
+      "false_negative": 314,
+      "true_positive": 736
+    },
+    "calibration_error": 0.0264,
+    "samples": 2098
+  },
+  "score_distribution_test": {
+    "truthful_mean": 0.4254,
+    "truthful_std": 0.1573,
+    "deceptive_mean": 0.567,
+    "deceptive_std": 0.1701
+  },
+  "top_deceptive_tokens": [
+    {
+      "token": "really",
+      "weight": 1.515
+    },
+    {
+      "token": "this",
+      "weight": 1.391
+    },
+    {
+      "token": "it has",
+      "weight": 1.102
+    },
+    {
+      "token": "http",
+      "weight": 1.036
+    },
+    {
+      "token": "its",
+      "weight": 0.991
+    },
+    {
+      "token": "quality",
+      "weight": 0.9
+    },
+    {
+      "token": "the best",
+      "weight": 0.86
+    },
+    {
+      "token": "using this",
+      "weight": 0.827
+    },
+    {
+      "token": "is also",
+      "weight": 0.821
+    },
+    {
+      "token": "amazing",
+      "weight": 0.804
+    },
+    {
+      "token": "any",
+      "weight": 0.792
+    },
+    {
+      "token": "look",
+      "weight": 0.768
+    },
+    {
+      "token": "such",
+      "weight": 0.754
+    },
+    {
+      "token": "with this",
+      "weight": 0.751
+    },
+    {
+      "token": "here",
+      "weight": 0.74
+    },
+    {
+      "token": "kids",
+      "weight": 0.738
+    },
+    {
+      "token": "of this",
+      "weight": 0.733
+    },
+    {
+      "token": "got",
+      "weight": 0.731
+    }
+  ],
+  "top_truthful_tokens": [
+    {
+      "token": "of the",
+      "weight": -1.181
+    },
+    {
+      "token": "fit",
+      "weight": -0.937
+    },
+    {
+      "token": "but",
+      "weight": -0.929
+    },
+    {
+      "token": "off",
+      "weight": -0.905
+    },
+    {
+      "token": "chain",
+      "weight": -0.886
+    },
+    {
+      "token": "loves",
+      "weight": -0.852
+    },
+    {
+      "token": "game",
+      "weight": -0.837
+    },
+    {
+      "token": "than",
+      "weight": -0.811
+    },
+    {
+      "token": "amazon",
+      "weight": -0.809
+    },
+    {
+      "token": "not",
+      "weight": -0.8
+    },
+    {
+      "token": "order",
+      "weight": -0.78
+    },
+    {
+      "token": "this stuff",
+      "weight": -0.78
+    },
+    {
+      "token": "little",
+      "weight": -0.778
+    },
+    {
+      "token": "there is",
+      "weight": -0.77
+    },
+    {
+      "token": "watches",
+      "weight": -0.75
+    },
+    {
+      "token": "metal",
+      "weight": -0.735
+    },
+    {
+      "token": "this was",
+      "weight": -0.731
+    },
+    {
+      "token": "loves this",
+      "weight": -0.709
+    }
+  ],
+  "limitations": [
+    "Trained on Amazon product reviews; other languages and domains can score differently.",
+    "A high score means the text resembles labelled deceptive reviews. It is not proof of intent.",
+    "Some DIFrauD labels were produced by relabelling an earlier public corpus and may contain noise."
+  ]
+}

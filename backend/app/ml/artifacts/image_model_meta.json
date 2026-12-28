@@ -1,0 +1,34 @@
+{
+  "model_name": "SMOGY AI-image detector (Swin Transformer, int8 ONNX)",
+  "version": "1.0.0",
+  "source_model": "Smogy/SMOGY-Ai-images-detector",
+  "onnx_export": "onnx-community/SMOGY-Ai-images-detector-ONNX (onnx/model_quantized.onnx)",
+  "architecture": "SwinForImageClassification, 224x224 RGB input, 2 logits (0 = artificial, 1 = human)",
+  "base_model": "Organika/sdxl-detector",
+  "license": "CC-BY-NC-4.0 (non-commercial use only)",
+  "input_preprocessing": "Resize to 224x224 (bicubic), rescale to [0,1], ImageNet mean/std normalization",
+  "classes": {"0": "artificial", "1": "human"},
+  "reported_metrics": {
+    "note": "Metrics reported by the upstream model authors; not re-measured by TrustLens.",
+    "in_domain_test": {"accuracy": 0.9818, "precision": 0.9829, "recall": 0.9810, "f1": 0.9819},
+    "out_of_domain_accuracy": {"DALL-E": 0.9076, "FluxAI": 0.8333, "Imagen": 0.7563, "StableDiffusion": 0.8754}
+  },
+  "trustlens_thresholds": {
+    "strong_signal": 0.80,
+    "elevated_signal": 0.60,
+    "inconclusive_floor": 0.35
+  },
+  "auxiliary_checks": [
+    "Error Level Analysis (JPEG quality 90 re-compression)",
+    "Blockwise noise residual variation",
+    "Highlight clipping ratio",
+    "EXIF metadata presence"
+  ],
+  "limitations": [
+    "The score is a probability, not proof. Real photos can be flagged and newer generators can be missed.",
+    "Compression, resizing, screenshots, filters and heavy retouching change the score.",
+    "The model classifies the whole image. It does not localise small edited or inpainted regions.",
+    "Auxiliary forensic checks depend on image processing and lighting, so they are shown as context, not as a second classifier.",
+    "The upstream model and its ONNX export are licensed CC-BY-NC-4.0. Replace it with a commercial licence before production sales."
+  ]
+}
